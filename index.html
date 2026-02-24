@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The Inkwell — A Modern Blog</title>
+
+  <!-- Bootstrap 5 CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+  <style>
+    :root {
+      --ink: #0d0d0d;
+      --cream: #f7f3ee;
+      --rust: #c0392b;
+      --warm-grey: #7a7060;
+      --card-bg: #ffffff;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--cream);
+      color: var(--ink);
+    }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      background-color: var(--ink);
+      border-bottom: 3px solid var(--rust);
+    }
+    .navbar-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--cream) !important;
+      letter-spacing: 1px;
+    }
+    .navbar-brand span { color: var(--rust); }
+    .nav-link {
+      color: #ccc !important;
+      font-weight: 300;
+      letter-spacing: 0.5px;
+      transition: color 0.2s;
+    }
+    .nav-link:hover { color: var(--rust) !important; }
+    .navbar-toggler { border-color: var(--rust); }
+    .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28192,57,43,1%29' stroke-width='2' stroke-linecap='round' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background-color: var(--ink);
+      color: var(--cream);
+      padding: 80px 0 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '"';
+      font-family: 'Playfair Display', serif;
+      font-size: 400px;
+      color: rgba(255,255,255,0.03);
+      position: absolute;
+      top: -80px;
+      left: -30px;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .hero-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      color: var(--rust);
+      font-weight: 500;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      line-height: 1.15;
+    }
+    .hero p {
+      color: #aaa;
+      max-width: 520px;
+      font-weight: 300;
+      font-size: 1.05rem;
+    }
+
+    /* ── SECTION TITLE ── */
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      position: relative;
+      display: inline-block;
+      padding-bottom: 8px;
+    }
+    .section-title::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: 0;
+      width: 48px; height: 3px;
+      background: var(--rust);
+    }
+
+    /* ── CARDS ── */
+    .blog-card {
+      background: var(--card-bg);
+      border: none;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      height: 100%;
+    }
+    .blog-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.12);
+    }
+    .blog-card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+    }
+    .card-category {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--rust);
+      font-weight: 500;
+    }
+    .blog-card .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      line-height: 1.4;
+    }
+    .blog-card .card-text {
+      color: var(--warm-grey);
+      font-size: 0.92rem;
+      font-weight: 300;
+    }
+    .btn-read {
+      background: transparent;
+      border: 1.5px solid var(--ink);
+      color: var(--ink);
+      font-size: 0.8rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 7px 18px;
+      border-radius: 2px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-read:hover {
+      background: var(--ink);
+      color: var(--cream);
+    }
+
+    /* Featured card */
+    .card-featured img { height: 280px; }
+    .card-featured .card-title { font-size: 1.55rem; }
+
+    /* ── META ── */
+    .card-meta {
+      font-size: 0.78rem;
+      color: #aaa;
+    }
+    .card-meta i { margin-right: 3px; }
+
+    /* ── NEWSLETTER ── */
+    .newsletter-section {
+      background-color: var(--ink);
+      color: var(--cream);
+    }
+    .newsletter-section h2 {
+      font-family: 'Playfair Display', serif;
+    }
+    .newsletter-section p { color: #aaa; }
+    .newsletter-section .form-control {
+      border-radius: 2px;
+      border: none;
+      background: rgba(255,255,255,0.08);
+      color: var(--cream);
+      padding: 12px 16px;
+    }
+    .newsletter-section .form-control::placeholder { color: #888; }
+    .newsletter-section .form-control:focus {
+      background: rgba(255,255,255,0.13);
+      box-shadow: none;
+      color: var(--cream);
+    }
+    .btn-subscribe {
+      background: var(--rust);
+      color: #fff;
+      border: none;
+      border-radius: 2px;
+      padding: 12px 28px;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: opacity 0.2s;
+    }
+    .btn-subscribe:hover { opacity: 0.85; color: #fff; }
+
+    /* ── FOOTER ── */
+    footer {
+      background-color: #080808;
+      color: #888;
+      border-top: 1px solid #1a1a1a;
+    }
+    footer .footer-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--cream);
+    }
+    footer .footer-brand span { color: var(--rust); }
+    footer p { font-size: 0.85rem; }
+    .social-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px; height: 38px;
+      border: 1px solid #333;
+      border-radius: 50%;
+      color: #888;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .social-icon:hover { border-color: var(--rust); color: var(--rust); }
+    .footer-links a {
+      color: #666;
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--cream); }
+    .footer-divider { border-color: #1a1a1a; }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ NAVBAR ═══ -->
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">The Ink<span>well</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto gap-1">
+          <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Technology</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Culture</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Science</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══ HERO ═══ -->
+  <section class="hero">
+    <div class="container">
+      <p class="hero-label mb-3">Welcome to The Inkwell</p>
+      <h1 class="mb-4">Ideas worth<br><em>reading twice.</em></h1>
+      <p>Thoughtful stories on technology, culture, and the human condition — curated for curious minds.</p>
+    </div>
+  </section>
+
+  <!-- ═══ BLOG POSTS ═══ -->
+  <main class="container py-5">
+
+    <h2 class="section-title mb-5">Latest Stories</h2>
+
+    <!-- Featured Row -->
+    <div class="row g-4 mb-4">
+      <!-- Featured Card -->
+      <div class="col-lg-8">
+        <div class="blog-card card-featured h-100">
+          <img src="https://picsum.photos/seed/blog1/900/500" alt="Featured post"/>
+          <div class="p-4">
+            <p class="card-category mb-2">Technology</p>
+            <h2 class="card-title mb-2">The Quiet Revolution: How AI is Rewriting the Rules of Creativity</h2>
+            <div class="card-meta mb-3">
+              <i class="bi bi-person"></i> Sarah Lin &nbsp;·&nbsp;
+              <i class="bi bi-calendar3"></i> Feb 20, 2026 &nbsp;·&nbsp;
+              <i class="bi bi-clock"></i> 8 min read
+            </div>
+            <p class="card-text mb-4">From generating novels to composing symphonies, artificial intelligence is no longer a tool — it's a collaborator. But what does that mean for human creativity?</p>
+            <a href="#" class="btn btn-read">Read More</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Side Card -->
+      <div class="col-lg-4">
+        <div class="blog-card h-100">
+          <img src="https://picsum.photos/seed/blog2/600/400" alt="Side post"/>
+          <div class="p-4">
+            <p class="card-category mb-2">Culture</p>
+            <h3 class="card-title mb-2">The Lost Art of Being Bored</h3>
+            <div class="card-meta mb-3">
+              <i class="bi bi-person"></i> James Osei &nbsp;·&nbsp;
+              <i class="bi bi-clock"></i> 5 min read
+            </div>
+            <p class="card-text mb-4">In an age of infinite stimulation, boredom has become a radical act — and perhaps our most underrated creative resource.</p>
+            <a href="#" class="btn btn-read">Read More</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Three Column Row -->
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4">
+        <div class="blog-card">
+          <img src="https://picsum.photos/seed/blog3/600/400" alt="Post 3"/>
+          <div class="p-4">
+            <p class="card-category mb-2">Science</p>
+            <h4 class="card-title mb-2">Inside the Deep Ocean: What We've Found in the Last Decade</h4>
+            <div class="card-meta mb-3">
+              <i class="bi bi-person"></i> Dr. Priya Nair &nbsp;·&nbsp;
+              <i class="bi bi-clock"></i> 6 min read
+            </div>
+            <p class="card-text mb-4">New submersibles and sonar tech have revealed bizarre ecosystems miles beneath the surface — and scientists are just getting started.</p>
+            <a href="#" class="btn btn-read">Read More</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="blog-card">
+          <img src="https://picsum.photos/seed/blog4/600/400" alt="Post 4"/>
+          <div class="p-4">
+            <p class="card-category mb-2">Technology</p>
+            <h4 class="card-title mb-2">Open Source is Eating the World — and That's a Good Thing</h4>
+            <div class="card-meta mb-3">
+              <i class="bi bi-person"></i> Alex Torres &nbsp;·&nbsp;
+              <i class="bi bi-clock"></i> 4 min read
+            </div>
+            <p class="card-text mb-4">From operating systems to AI models, open-source software is reshaping industries. Here's why the momentum won't stop anytime soon.</p>
+            <a href="#" class="btn btn-read">Read More</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="blog-card">
+          <img src="https://picsum.photos/seed/blog5/600/400" alt="Post 5"/>
+          <div class="p-4">
+            <p class="card-category mb-2">Culture</p>
+            <h4 class="card-title mb-2">Why Everyone Is Rediscovering the Joy of Handwriting</h4>
+            <div class="card-meta mb-3">
+              <i class="bi bi-person"></i> Mei Chen &nbsp;·&nbsp;
+              <i class="bi bi-clock"></i> 3 min read
+            </div>
+            <p class="card-text mb-4">Sales of notebooks and fountain pens are soaring. In a digital world, there's something deeply human about putting pen to paper.</p>
+            <a href="#" class="btn btn-read">Read More</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ═══ NEWSLETTER ═══ -->
+  <section class="newsletter-section py-5">
+    <div class="container text-center py-3">
+      <p class="hero-label mb-3">Stay in the loop</p>
+      <h2 class="mb-3">Never miss a story.</h2>
+      <p class="mb-4">Join 12,000+ readers who get the best articles delivered every week.</p>
+      <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+          <div class="d-flex gap-2 flex-wrap justify-content-center">
+            <input class="form-control flex-grow-1" type="email" placeholder="your@email.com"/>
+            <button class="btn btn-subscribe">Subscribe</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="py-5">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-md-4">
+          <div class="footer-brand mb-2">The Ink<span>well</span></div>
+          <p class="mb-4">A space for stories that make you think, feel, and look at the world differently.</p>
+          <div class="d-flex gap-2">
+            <a href="#" class="social-icon"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="social-icon"><i class="bi bi-linkedin"></i></a>
+            <a href="#" class="social-icon"><i class="bi bi-github"></i></a>
+            <a href="#" class="social-icon"><i class="bi bi-rss-fill"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-md-2 offset-md-2">
+          <h6 class="text-light mb-3" style="font-size:.8rem;letter-spacing:2px;text-transform:uppercase;">Topics</h6>
+          <div class="footer-links d-flex flex-column gap-2">
+            <a href="#">Technology</a>
+            <a href="#">Culture</a>
+            <a href="#">Science</a>
+            <a href="#">Design</a>
+          </div>
+        </div>
+        <div class="col-6 col-md-2">
+          <h6 class="text-light mb-3" style="font-size:.8rem;letter-spacing:2px;text-transform:uppercase;">Company</h6>
+          <div class="footer-links d-flex flex-column gap-2">
+            <a href="#">About</a>
+            <a href="#">Write for Us</a>
+            <a href="#">Contact</a>
+            <a href="#">Privacy</a>
+          </div>
+        </div>
+      </div>
+      <hr class="footer-divider my-4"/>
+      <p class="text-center mb-0" style="font-size:0.8rem;">© 2026 The Inkwell. Built with Bootstrap 5.</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
